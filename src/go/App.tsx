@@ -20,6 +20,8 @@ const daysInMonth = new Date(YEAR, MONTH + 1, 0).getDate()
 const SPRING = { type: 'spring', stiffness: 260, damping: 30 } as const
 
 type Meetup = {
+  /** Начало по Москве, `TBD` — ещё неизвестно. */
+  time?: string
   /** Ещё не объявлено: всё серым. */
   muted?: boolean
   /** Текст в клетке по строкам, вместо короткой подписи. */
@@ -41,31 +43,38 @@ const TONE = {
   sky: 'bg-[#4a98ea] text-black',
 } as const
 
+const TBD = 'время уточняется'
+
 const SOON: Meetup = { title: 'Скоро анонсируем', cellText: ['Скоро', 'анонсируем'], muted: true }
 
 const MEETUPS: Record<number, Meetup> = {
   3: {
+    time: '19:00 МСК',
     cellText: ['Андрей х', 'Duo Sapiens:', 'про найм'],
     title: 'Андрей × Duo Sapiens: про найм',
     note: 'Поговорим про нанимающую сторону, текущие этапы найма, что вообще происходит на рынке и роль AI в найме',
     tone: 'yellow',
   },
   4: {
+    time: '19:30 МСК',
     title: 'UI-подход',
     note: 'Разберём, как генерить UI-виджеты: пайплайн и результат (спойлер: он не очень удачный). Небольшая встреча, теория',
     tone: 'ui',
   },
   9: {
+    time: '18:00 МСК',
     title: 'Виталик Унанян',
     note: 'Питч и защита решения\nКак презентовать своё решение бизнесу или команде и не утонуть в тысячах правок от них',
     tone: 'sky',
   },
-  10: { title: 'UI-практика', note: 'Рисуем виджеты вместе в Figma', tone: 'ui' },
+  10: { time: '18:30 МСК', title: 'UI-практика', note: 'Рисуем виджеты вместе в Figma', tone: 'ui' },
   15: {
+    time: TBD,
     title: 'Даня Плютенко',
     note: 'Тема: «Как участвовал в хакатоне от Figma и сделал веб-приложение». Вдвоём, в паре с дизайнером',
   },
   17: {
+    time: '18:00 МСК',
     cellText: ['preplab.ru x', 'метрики для', 'дизайнеров'],
     title: 'preplab.ru x метрики для дизайнеров',
     note: 'Разберём, как дизайнеру работать с метриками на примере продукта на разных его стадиях: от идеи до первой выручки',
@@ -73,11 +82,12 @@ const MEETUPS: Record<number, Meetup> = {
     mark: preplabFace,
   },
   18: {
+    time: '18:00 МСК',
     title: 'Разборы кейсов и процессов',
     note: 'Смотрим, как устроены процессы и работа внутри компании у конкретных людей, слушаем лайв-фидбэк. Если есть что сказать, задаём вопросы',
   },
   22: SOON,
-  23: { title: 'UI-практика', note: 'Тему скоро допишем', tone: 'ui' },
+  23: { time: TBD, title: 'UI-практика', note: 'Тему скоро допишем', tone: 'ui' },
   28: SOON,
 }
 
@@ -204,6 +214,7 @@ function MeetupCard({ day, meetup }: { day: number; meetup: Meetup }) {
   const when = (
     <Item className={`text-sm leading-5 ${soft}`}>
       {weekday}, {month}
+      {meetup.time && ` · ${meetup.time}`}
     </Item>
   )
   return (
