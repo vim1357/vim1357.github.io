@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 import { Reveal, Stagger } from '../components/motion'
-import corgi from '../assets/untitled/corgi.webp'
-import danya from '../assets/untitled/danya.png'
-import uiBg from '../assets/untitled/ui-bg.png'
-import uiSticker from '../assets/untitled/ui.svg'
-import razboryBg from '../assets/untitled/razbory-bg.png'
-import razborySticker from '../assets/untitled/razbory.svg'
-import preplabFace from '../assets/untitled/preplab-face.svg'
+import corgi from '../assets/go/corgi.webp'
+import danya from '../assets/go/danya.webp'
+import uiBg from '../assets/go/ui-bg.webp'
+import uiSticker from '../assets/go/ui.svg'
+import razboryBg from '../assets/go/razbory-bg.webp'
+import razborySticker from '../assets/go/razbory.svg'
+import preplabFace from '../assets/go/preplab-face.svg'
 
 // Макет: Figma «Диз клуб». Страница тёмная всегда (data-theme="dark" в html).
 const YEAR = 2026
