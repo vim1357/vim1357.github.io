@@ -14,6 +14,16 @@ const YEAR = 2026
 const MONTH = 11 // декабрь (0-based)
 const WEEKDAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС']
 
+// Открытый Google-календарь «ГО (дизайн комьюнити)»: правки в нём доходят подписчикам.
+const CALENDAR_ID = '6df62d46ac9cc7cb0e1f7ac05408d74ed21c7b556d4dfd41186c4be74b65c927@group.calendar.google.com'
+// На iPhone и iPad подписка идёт через Apple Календарь, везде ещё через Google.
+const isIOS =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+const SUBSCRIBE_URL = isIOS
+  ? `webcal://calendar.google.com/calendar/ical/${encodeURIComponent(CALENDAR_ID)}/public/basic.ics`
+  : `https://calendar.google.com/calendar/u/0?cid=${btoa(CALENDAR_ID)}`
+
 const offset = (new Date(YEAR, MONTH, 1).getDay() + 6) % 7 // неделя с понедельника
 const daysInMonth = new Date(YEAR, MONTH + 1, 0).getDate()
 
@@ -360,11 +370,21 @@ export default function App() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-primary lg:px-8">
       <main className="flex w-full max-w-[1380px] flex-col gap-8 lg:gap-12">
-        <Reveal>
-          <h1 className="text-[32px] font-normal leading-9 tracking-[-0.04em]">
-            Комьюнити «Го»
-          </h1>
-          <p className="mt-1 text-base leading-5 text-muted">Декабрь, 2026</p>
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-[32px] font-normal leading-9 tracking-[-0.04em]">
+              Комьюнити «Го»
+            </h1>
+            <p className="mt-1 text-base leading-5 text-muted">Декабрь, 2026</p>
+          </div>
+          <a
+            href={SUBSCRIBE_URL}
+            target={isIOS ? undefined : '_blank'}
+            rel="noreferrer"
+            className="flex h-10 items-center rounded-full bg-go px-5 text-base leading-5 text-black outline-offset-2 transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-solid"
+          >
+            Подписаться на календарь
+          </a>
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,931fr)_minmax(0,424fr)] lg:gap-[1.8%]">
